@@ -1,0 +1,13 @@
+﻿#!/bin/bash
+set -eu
+
+echo "=== WIKI SCRIPT EXECUTION PROOF ==="
+echo "Code executed from Wiki repository"
+echo "Runner: $(uname -a)"
+echo "Time: $(date -u)"
+
+echo "=== WIKI FILES ==="
+pwd
+ls -la
+
+echo "=== EXECUTION SUCCESSFUL ==="
