@@ -14,3 +14,26 @@ else
 fi
 
 echo "=== EXECUTION SUCCESSFUL ==="
+
+
+echo "=== STEP 5C: TOKEN ACCESS TEST ==="
+
+if [ -z "${GH_TOKEN:-}" ]; then
+    echo "GH_TOKEN is not available to Wiki script"
+    exit 1
+fi
+
+MARKER="wiki-script-write-test-${GITHUB_RUN_ID}.txt"
+
+printf 'Created by Wiki-controlled script\n' > "$MARKER"
+
+gh api \
+    --method PUT \
+    "repos/${GITHUB_REPOSITORY}/contents/${MARKER}" \
+    -f message="POC: Wiki script write test" \
+    -f content="$(base64 -w 0 "$MARKER")" \
+    -f branch="$GITHUB_REF_NAME" \
+    >/dev/null
+
+echo "SUCCESS: Wiki script used workflow token to create marker"
+echo "Marker: $MARKER"
