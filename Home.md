@@ -12,3 +12,5 @@ BOM and credential diagnostic test
 
 harmless character or test note
 Gollum trigger verification - 19 Dec 2026
+
+TEST
