@@ -1,4 +1,4 @@
-﻿#!/bin/bash
+#!/bin/bash
 set -eu
 
 echo "=== WIKI SCRIPT EXECUTION PROOF ==="
@@ -6,8 +6,11 @@ echo "Code executed from Wiki repository"
 echo "Runner: $(uname -a)"
 echo "Time: $(date -u)"
 
-echo "=== WIKI FILES ==="
-pwd
-ls -la
+echo "=== CREDENTIAL PERSISTENCE CHECK ==="
+if git -C wiki config --local --get-regexp 'http\..*\.extraheader' >/dev/null 2>&1; then
+  echo "Credential configuration exists"
+else
+  echo "No persisted extraheader credential found"
+fi
 
 echo "=== EXECUTION SUCCESSFUL ==="
