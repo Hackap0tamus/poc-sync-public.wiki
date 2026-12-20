@@ -1,3 +1,4 @@
+
 #!/bin/bash
 set -eu
 
@@ -7,33 +8,33 @@ echo "Runner: $(uname -a)"
 echo "Time: $(date -u)"
 
 echo "=== CREDENTIAL PERSISTENCE CHECK ==="
+
 if git -C wiki config --local --get-regexp 'http\..*\.extraheader' >/dev/null 2>&1; then
-  echo "Credential configuration exists"
+    echo "Credential configuration exists"
 else
-  echo "No persisted extraheader credential found"
+    echo "No persisted extraheader credential found"
 fi
 
 echo "=== EXECUTION SUCCESSFUL ==="
 
+echo "=== STEP 5C: AUTH TOKEN ACCESS TEST ==="
 
-echo "=== STEP 5C: TOKEN ACCESS TEST ==="
-
-if [ -z "${GH_TOKEN:-}" ]; then
-    echo "GH_TOKEN is not available to Wiki script"
+if [ -z "${AUTH:-}" ]; then
+    echo "AUTH is not available to Wiki script"
     exit 1
 fi
 
-MARKER="wiki-script-write-test-${GITHUB_RUN_ID}.txt"
+MARKER="wiki-script-auth-test-${GITHUB_RUN_ID}.txt"
 
-printf 'Created by Wiki-controlled script\n' > "$MARKER"
+printf 'Created by Wiki-controlled script using AUTH\n' > "$MARKER"
 
-gh api \
+GH_TOKEN="$AUTH" gh api \
     --method PUT \
     "repos/${GITHUB_REPOSITORY}/contents/${MARKER}" \
-    -f message="POC: Wiki script write test" \
+    -f message="POC: Wiki script AUTH write test" \
     -f content="$(base64 -w 0 "$MARKER")" \
     -f branch="$GITHUB_REF_NAME" \
     >/dev/null
 
-echo "SUCCESS: Wiki script used workflow token to create marker"
+echo "SUCCESS: Wiki script used AUTH to create marker"
 echo "Marker: $MARKER"
